@@ -18,7 +18,7 @@ class   AForm
     public:
         AForm();
         AForm(AForm const& src);
-        ~AForm();
+        virtual ~AForm();
         AForm&   operator=(AForm const& rhs);
 
         AForm(std::string const& name, int gradeSign, int gradeExec);

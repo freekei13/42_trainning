@@ -17,4 +17,6 @@ class   PresidentialPardonForm: public AForm
         void    execute(Bureaucrat const& executor) const;
 };
 
+std::ostream&   operator<<(std::ostream& os, AForm const& src);
+
 #endif

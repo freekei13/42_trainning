@@ -63,7 +63,7 @@ std::ostream&   operator<<(std::ostream& os, AForm const& src)
 {
     os << "AForm's name: " << src.getName() << '\n'
         << "AForm is signed: " << src.isSigned() << '\n'
-        << "Grade require to sign: " << src.getGradeToSign()
+        << "Grade require to sign: " << src.getGradeToSign() << '\n'
         << "Grade require to execute: " << src.getGradeToExec();
     return os;
 }
