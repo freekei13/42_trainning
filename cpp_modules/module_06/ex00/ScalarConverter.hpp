@@ -6,6 +6,7 @@
 # include <cstring>
 # include <iomanip>
 # include <limits>
+# include <cerrno>
 
 class	ScalarConverter
 {
@@ -16,10 +17,9 @@ class	ScalarConverter
 		ScalarConverter& operator=(ScalarConverter const& rhs);
 
 		static void	specialConvert(std::string const& src);
-		static void	charConvert(std::string const& src);
-		static void	digitConvert(std::string const& src);
+		static void charConvert(std::string const& src);
+		static void digitConvert(std::string const& src);
 	public:
-
 		static void	convert(std::string const& src);
 };
 
