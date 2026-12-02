@@ -1,23 +1,39 @@
-#include <iostream>
-#include <limits>
-#include <cmath>
+#include "ScalarConverter.hpp"
 
-int	main()
+void	tester()
 {
-	double max = std::numeric_limits<double>::max();
-	double inf = -std::numeric_limits<double>::infinity();
+	char* end;
+	std::cout << std::setprecision(1) << std::fixed;
+	std::string src("nanf");
+	float a = std::strtof(src.c_str(), &end);
+	std::cout << a << std::endl;
+	std::cout << *end << std::endl;
+	double b = std::strtod(src.c_str(), &end);
+	std::cout << b << std::endl;
+	std::cout << *end << std::endl;
+	long c = std::strtol(src.c_str(), &end, 10);
+	std::cout << c << std::endl;
+	std::cout << *end << std::endl;
+	float t = 42.f;
+	std::cout << t << std::endl;
 
-	std::cout << "max: " << max << std::endl;
-	std::cout << "inf: " << inf << std::endl;
+	double i = std::numeric_limits<double>::infinity();
+	int i_i = static_cast<int>(i);
+	char c_i = static_cast<char>(i);
+	std::cout << i_i << std::endl;
+	std::cout << c_i << std::endl;
+}
 
-	if (max < inf)
-		std::cout << "max is smaller than inf" << std::endl;
-
-	float maxf = std::numeric_limits<float>::max();
-	float inff = std::numeric_limits<float>::infinity();
-
-	std::cout << "maxf: " << maxf << std::endl;
-	std::cout << "inff: " << inff << std::endl;
-	
-
+int	main(int ac, char **av)
+{
+	if (ac != 2)
+	{
+		std::cerr << "Error: 1 input required." << std::endl;
+		return 0;
+	}
+	if (std::strcmp(av[1], "test") == 0)
+		tester();
+	else
+		ScalarConverter::convert(av[1]);
+	return 0;
 }
