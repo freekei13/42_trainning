@@ -113,12 +113,12 @@ void	ScalarConverter::convert(std::string const& src)
 	{
 		if(std::strtol(src.c_str(), &end, 10) && *end == '.')
 		{
-			if (std::strtof(src.c_str(), &end) && *end == 'f')
+			if (std::strtof(src.c_str(), &end) && *end == 'f' && *(end + 1) == 0)
 				srcType = FLOAT;
-			else
+			else if (std::strtod(src.c_str(), &end) && *end == 0)
 				srcType = DOUBLE;
 		}
-		else if (std::strtol(src.c_str(), &end, 10) && *end != '.')
+		else if (std::strtol(src.c_str(), &end, 10) && *end == 0)
 			srcType = INT;
 	}
 	if (srcType == -1)

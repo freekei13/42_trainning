@@ -4,10 +4,11 @@ void	tester()
 {
 	char* end;
 	std::cout << std::setprecision(1) << std::fixed;
-	std::string src("nanf");
+	std::string src(".8");
 	float a = std::strtof(src.c_str(), &end);
 	std::cout << a << std::endl;
 	std::cout << *end << std::endl;
+	std::cout << *(end + 1) << std::endl;
 	double b = std::strtod(src.c_str(), &end);
 	std::cout << b << std::endl;
 	std::cout << *end << std::endl;
@@ -22,6 +23,13 @@ void	tester()
 	char c_i = static_cast<char>(i);
 	std::cout << i_i << std::endl;
 	std::cout << c_i << std::endl;
+
+	double x = std::strtod("-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999", &end);
+	int y = static_cast<int>(x);
+	std::cout << x << std::endl;
+	std::cout << y << std::endl;
+
+
 }
 
 int	main(int ac, char **av)
