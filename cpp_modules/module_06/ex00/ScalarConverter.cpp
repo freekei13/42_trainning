@@ -18,12 +18,13 @@ void	ScalarConverter::specialConvert(std::string const& src)
 	std::cout << "int: impossible" << std::endl;
 	float f = 0;
 	double d = 0;
-	if (std::strchr("+-", src[0]))
+	if (src[0] == '+' || src[0] == '-')
 	{
 		if (src[0] == '+')
 		{
 			d = std::numeric_limits<double>::infinity();
 			f = static_cast<float>(d);
+			std::cout << std::showpos;
 		}
 		else
 		{
@@ -38,6 +39,7 @@ void	ScalarConverter::specialConvert(std::string const& src)
 	}
 	std::cout << "float: " << f << 'f' << std::endl;
 	std::cout << "double: " << d << std::endl;
+	std::cout << std::noshowpos;
 }
 
 void	ScalarConverter::charConvert(std::string const& src)
@@ -48,7 +50,7 @@ void	ScalarConverter::charConvert(std::string const& src)
 	double d = static_cast<double>(c);
 	if (i < 0 || i > 127)
 		std::cout << "char: impossible" << std::endl;
-	else if (!std::isprint(c))
+	else if (!std::isprint(static_cast<unsigned char>(c)))
 		std::cout << "char: Non displayable" << std::endl;
 	else
 		std::cout << "char: " << c << std::endl;
@@ -60,21 +62,24 @@ void	ScalarConverter::charConvert(std::string const& src)
 void	ScalarConverter::digitConvert(std::string const& src)
 {
 	double	d = std::strtod(src.c_str(), NULL);
-	float	f = static_cast<float>(d);
-	int		i = static_cast<int>(d);
-	if (d < 0 || d > 127)
+	if (d <= -1 || d >= 128)
 		std::cout << "char: impossible" << std::endl;
-	char	c = static_cast<char>(d);
-	if (!std::isprint(c))
+	else if (!std::isprint(static_cast<unsigned char>(d)))
 		std::cout << "char: Non displayable" << std::endl;
 	else
-		std::cout << "char: " << c << std::endl;
+		std::cout << "char: " << static_cast<char>(d) << std::endl;
 	if (d > std::numeric_limits<int>::max() || d < std::numeric_limits<int>::min())
 		std::cout << "int: impossible" << std::endl;
 	else
-		std::cout << "int: " << i << std::endl;
-	std::cout << "float: " << f << 'f' << std::endl;
-	std::cout << "double: " << d << std::endl;
+		std::cout << "int: " << static_cast<int>(d) << std::endl;
+	if (d > std::numeric_limits<float>::max() || d < -std::numeric_limits<float>::max())
+		std::cout << "float: impossible" << std::endl;
+	else
+		std::cout << "float: " << static_cast<float>(d) << 'f' << std::endl;
+	if (d == std::numeric_limits<double>::infinity() || d == -std::numeric_limits<double>::infinity())
+		std::cout << "double: impossible" << std::endl;
+	else
+		std::cout << "double: " << d << std::endl;
 }
 
 void	ScalarConverter::convert(std::string const& src)
