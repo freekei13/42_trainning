@@ -2,36 +2,15 @@
 
 void	tester()
 {
-	char* end;
-	std::cout << std::setprecision(1) << std::fixed;
-	std::string src("99ds");
-	std::cout << "src: " << src.c_str() << std::endl;
-	float a = std::strtof(src.c_str(), &end);
-	std::cout << "errno: " << errno << std::endl;
-	std::cout << a << std::endl;
-	std::cout << *end << std::endl;
-	std::cout << *(end + 1) << std::endl;
-	double b = std::strtod(src.c_str(), &end);
-	std::cout << "errno: " << errno << std::endl;
-	std::cout << b << std::endl;
-	std::cout << *end << std::endl;
-	long c = std::strtol(src.c_str(), &end, 10);
-	std::cout << "errno: " << errno << std::endl;
-	std::cout << c << std::endl;
-	std::cout << *end << std::endl;
-	float t = 42.f;
-	std::cout << t << std::endl;
+	double d = 42.5;
+	float f = static_cast<float>(d);
+	int i = static_cast<int>(d);
+	char c = static_cast<char>(d);
 
-	double i = std::numeric_limits<double>::infinity();
-	int i_i = static_cast<int>(i);
-	char c_i = static_cast<char>(i);
-	std::cout << i_i << std::endl;
-	std::cout << c_i << std::endl;
-
-	double x = std::strtod("-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999", &end);
-	int y = static_cast<int>(x);
-	std::cout << x << std::endl;
-	std::cout << y << std::endl;
+	std::cout << "d: " << d << std::endl;
+	std::cout << "f: " << f << std::endl;
+	std::cout << "i: " << i << std::endl;
+	std::cout << "c: " << c << std::endl;
 
 }
 

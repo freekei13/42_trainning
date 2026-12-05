@@ -59,7 +59,22 @@ void	ScalarConverter::charConvert(std::string const& src)
 
 void	ScalarConverter::digitConvert(std::string const& src)
 {
-	(void)src;
+	double	d = std::strtod(src.c_str(), NULL);
+	float	f = static_cast<float>(d);
+	int		i = static_cast<int>(d);
+	char	c = static_cast<char>(d);
+	if (d < 0 || d > 127)
+		std::cout << "char: impossible" << std::endl;
+	else if (!std::isprint(c))
+		std::cout << "char: Non displayable" << std::endl;
+	else
+		std::cout << "char: " << c << std::endl;
+	if (d > std::numeric_limits<int>::max() || d < std::numeric_limits<int>::min())
+		std::cout << "int: impossible" << std::endl;
+	else
+		std::cout << "int: " << i << std::endl;
+	std::cout << "float: " << f << 'f' << std::endl;
+	std::cout << "double: " << d << std::endl;
 }
 
 void	ScalarConverter::convert(std::string const& src)
@@ -68,6 +83,7 @@ void	ScalarConverter::convert(std::string const& src)
 	enum eType {SPECIAL, CHAR, DIGIT};
 	int	srcType = -1;
 	size_t pointFlag = 0;
+	size_t signFlag = 0;
 	bool isValid = true;
 	for (int i = 0; i < 6; i++)
 	{
@@ -80,31 +96,42 @@ void	ScalarConverter::convert(std::string const& src)
 
 	if (src.size() == 1 && !std::isdigit(src[0]))
 		srcType = CHAR;
-
+		
+	if ((std::strchr(".+-", src[0]) || std::isdigit(src[0])))
+	{
+		if (src[0] == '.') 
+		{
+			signFlag = 1;
+			pointFlag = 1;
+		}
+		else if (src[0] == '-' || src[0] == '+')
+			signFlag = 1;
+	}
 	if (srcType == -1)
 	{
-		if (std::strchr(".+-", src[0]) || std::isdigit(src[0]))
+		for (size_t i = signFlag; i < src.length(); i++)
 		{
-			if (src[0] == '.')
-				pointFlag = 1;
-		}
-		for (size_t i = pointFlag; i < src.length(); i++)
-		{
-			if (!std::isdigit(src[i]))
+			if (pointFlag && !std::isdigit(src[i]))
 			{
-				if (src[i] == '.' && pointFlag == 0 && std::isdigit(src[i - 1]))
-					pointFlag = 1;
-				else if (src[i] == 'f')
+				if (src[i] != 'f' || !std::isdigit(src[i - 1]) || src[i + 1])
 				{
-					if (src[i - 1] == '.' && !std::isdigit(src[i - 2]) && src[i + 1])
-					{
-						isValid = false;
-						break ;
-					}
+					isValid = false;
+					break ;
 				}
 			}
+			else if (!pointFlag && !std::isdigit(src[i]))
+			{
+				if (src[i] != '.')
+				{
+					isValid = false;
+					break;
+				}
+				pointFlag = 1;
+				if (src[i + 1] == 'f' && !src[i + 2] && !signFlag)
+					break ;
+			}
 		}
-		if (isValid)
+		if (isValid) 
 			srcType = DIGIT;
 		if (srcType == -1)
 		{
@@ -122,7 +149,9 @@ void	ScalarConverter::convert(std::string const& src)
 	case CHAR:
 		charConvert(src);
 		break;
-	
+	case DIGIT:
+		digitConvert(src);
+		break;
 	default:
 		break;
 	}
