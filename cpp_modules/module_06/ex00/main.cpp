@@ -12,6 +12,7 @@ void	tester()
 	std::cout << "i: " << i << std::endl;
 	std::cout << "c: " << c << std::endl;
 
+
 }
 
 int	main(int ac, char **av)

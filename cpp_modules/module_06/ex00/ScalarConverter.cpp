@@ -62,10 +62,10 @@ void	ScalarConverter::digitConvert(std::string const& src)
 	double	d = std::strtod(src.c_str(), NULL);
 	float	f = static_cast<float>(d);
 	int		i = static_cast<int>(d);
-	char	c = static_cast<char>(d);
 	if (d < 0 || d > 127)
 		std::cout << "char: impossible" << std::endl;
-	else if (!std::isprint(c))
+	char	c = static_cast<char>(d);
+	if (!std::isprint(c))
 		std::cout << "char: Non displayable" << std::endl;
 	else
 		std::cout << "char: " << c << std::endl;
@@ -80,11 +80,13 @@ void	ScalarConverter::digitConvert(std::string const& src)
 void	ScalarConverter::convert(std::string const& src)
 {
 	std::string specials[6] = { "+inf", "-inf", "nan", "+inff", "-inff", "nanf" };
-	enum eType {SPECIAL, CHAR, DIGIT};
-	int	srcType = -1;
-	size_t pointFlag = 0;
-	size_t signFlag = 0;
-	bool isValid = true;
+	enum eType { UNKNOWN, SPECIAL, CHAR, DIGIT };
+	int srcType = UNKNOWN;
+	if (src.empty())
+	{
+		std::cerr << "Error: input is empty." << std::endl;
+		return ;
+	}
 	for (int i = 0; i < 6; i++)
 	{
 		if (src == specials[i])
@@ -93,53 +95,35 @@ void	ScalarConverter::convert(std::string const& src)
 			break;
 		}
 	}
-
-	if (src.size() == 1 && !std::isdigit(src[0]))
+	if (src.size() == 1 && !std::isdigit(static_cast<unsigned char>(src[0])))
 		srcType = CHAR;
+	size_t i = 0;
+	if (src[i] == '-' || src[i] == '+')
+			i++;
+	size_t digit = 0;
+	while (std::isdigit(static_cast<unsigned char>(src[i])))
+	{
+		digit++;
+		i++;
+	}
+	bool hasPoint = false;
+	if (src[i] == '.')
+	{
+		hasPoint = true;
+		i++;
+		while (std::isdigit(static_cast<unsigned char>(src[i])))
+		{
+			digit++;
+			i++;
+		}
+	}
+	if (src[i] == 'f' && hasPoint)
+		i++;
+	if (i == src.length() && digit > 0)
+		srcType = DIGIT;
 		
-	if ((std::strchr(".+-", src[0]) || std::isdigit(src[0])))
-	{
-		if (src[0] == '.') 
-		{
-			signFlag = 1;
-			pointFlag = 1;
-		}
-		else if (src[0] == '-' || src[0] == '+')
-			signFlag = 1;
-	}
-	if (srcType == -1)
-	{
-		for (size_t i = signFlag; i < src.length(); i++)
-		{
-			if (pointFlag && !std::isdigit(src[i]))
-			{
-				if (src[i] != 'f' || !std::isdigit(src[i - 1]) || src[i + 1])
-				{
-					isValid = false;
-					break ;
-				}
-			}
-			else if (!pointFlag && !std::isdigit(src[i]))
-			{
-				if (src[i] != '.')
-				{
-					isValid = false;
-					break;
-				}
-				pointFlag = 1;
-				if (src[i + 1] == 'f' && !src[i + 2] && !signFlag)
-					break ;
-			}
-		}
-		if (isValid) 
-			srcType = DIGIT;
-		if (srcType == -1)
-		{
-			std::cerr << "Error: \"" << src << "\" is not a valid input." << std::endl;
-			return ;
-		}
-	}
-
+	
+	
 	std::cout << std::setprecision(1) << std::fixed;
 	switch (srcType)
 	{
@@ -153,7 +137,7 @@ void	ScalarConverter::convert(std::string const& src)
 		digitConvert(src);
 		break;
 	default:
+		std::cerr << "Error: input: \"" << src <<"\" is invalid." << std::endl;
 		break;
 	}
-
 }
