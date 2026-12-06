@@ -2,6 +2,7 @@
 # define SERIALIZER_HPP
 
 # include "Data.hpp"
+# include <stdint.h>
 
 class   Serializer
 {
@@ -11,8 +12,8 @@ class   Serializer
         ~Serializer();
         Serializer& operator=(Serializer const& rhs);
     public:
-        uintptr_t serialize(Data *ptr);
-        Data*   deserialize(uintptr_t raw);
+        static uintptr_t serialize(Data* ptr);
+        static Data*   deserialize(uintptr_t raw);
 };
 
 #endif
