@@ -11,5 +11,4 @@ void    iter(T* array, size_t size, F fn)
         fn(array[i]);
     }
 }
-
 #endif

@@ -1,16 +1,18 @@
 NAME = iter
 FLAGS = -Wall -Werror -Wextra -std=c++98
+SRC = main.cpp MyClass.cpp
+OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
 
-$(NAME): main.o
+$(NAME): $(OBJ)
 	c++ $(FLAGS) $^ -o $@
 
-main.o: main.cpp
+%.o: %.cpp
 	c++ $(FLAGS) -c $^ -o $@
 
 clean:
-	rm -f main.o
+	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME)
