@@ -12,7 +12,7 @@ main.o: main.cpp
 clean:
 	rm -f main.o
 
-fclean:
+fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
