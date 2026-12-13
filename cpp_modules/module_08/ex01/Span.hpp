@@ -19,7 +19,6 @@ class   Span
         void    addNumber(int n);
         int shortestSpan();
         int longestSpan();
-        std::vector<int> const&   getSpans() const;
 
     class   FullSpanException: public std::exception
     {
@@ -28,6 +27,12 @@ class   Span
     };
 
     class   NotFoundSpanException: public std::exception
+    {
+        public:
+            virtual char const* what() const throw();
+    };
+
+    class   RangeOverFlowException: public std::exception
     {
         public:
             virtual char const* what() const throw();

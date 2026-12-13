@@ -11,45 +11,54 @@ void    tryAddNumber(Span& obj, int n)
     
 }
 
-int tryShortestSpan(Span& obj)
+bool tryShortestSpan(Span& obj, int& resault)
 {
-    int shortestSpan = 0;
-    try {shortestSpan = obj.shortestSpan();}
+    try 
+    {
+        resault = obj.shortestSpan();
+        return true;
+    }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
+        return false;
     }
-    return shortestSpan;
 }
 
-int tryLongestSpan(Span& obj)
+bool tryLongestSpan(Span& obj, int& resault)
 {
-    int longestSpan = 0;
-    try {longestSpan = obj.longestSpan();}
+    try 
+    {
+        resault = obj.longestSpan();
+        return true;
+    }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
+        return false;
     }
-    return longestSpan;
 }
 
 int main()
 {
     Span a;
-    
-    std::cout << "longest span is " << tryLongestSpan(a) << std::endl;
-    std::cout << "shortest span is " << tryShortestSpan(a) << std::endl;
+    int resault = 0;
+    if (tryLongestSpan(a, resault))
+        std::cout << "longest span is " << resault << std::endl;
+    if (tryShortestSpan(a, resault))
+        std::cout << "shortest span is " << resault << std::endl;
+    tryAddNumber(a, 2);
 
     Span b(3);
     tryAddNumber(b, 13);
     tryAddNumber(b, 3);
     tryAddNumber(b, 1990);
     tryAddNumber(b, 0231);
-    std::cout << "Span b:";
-    for (size_t i = 0; i < b.getSpans().size(); i++)
-        std::cout << ' ' << b.getSpans()[i];
-    std::cout << std::endl;
-    std::cout << "longest span is " << tryLongestSpan(b) << std::endl;
-    std::cout << "shortest span is " << tryShortestSpan(b) << std::endl;
+    
+    if (tryLongestSpan(b, resault))
+        std::cout << "longest span is " << resault << std::endl;
+    if (tryShortestSpan(b, resault))
+        std::cout << "shortest span is " << resault << std::endl;
+
     return 0;
 }

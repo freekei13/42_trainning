@@ -1,6 +1,7 @@
 #include "Span.hpp"
 #include <limits>
 #include <algorithm>
+#include <numeric>
 
 Span::Span(): _size(0) {}
 
@@ -31,19 +32,23 @@ int Span::shortestSpan()
 {
     if (_spans.size() < 2)
         throw NotFoundSpanException();
-    return *std::min_element(_spans.begin(), _spans.end());
+    std::vector<int> sorted = _spans;
+    std::sort(sorted.begin(), sorted.end());
+    std::vector<int> res(sorted.size());
+    std::adjacent_difference(sorted.begin(), sorted.end(), res.begin());
+    return *std::min_element(res.begin() + 1, res.end());
 }
 
 int Span::longestSpan()
 {
     if (_spans.size() < 2)
         throw NotFoundSpanException();
-    return *std::max_element(_spans.begin(), _spans.end());
-}
-
-std::vector<int> const& Span::getSpans() const
-{
-    return _spans;
+    int max = *std::max_element(_spans.begin(), _spans.end());
+    int min = *std::min_element(_spans.begin(), _spans.end());
+    long res = static_cast<long>(max) - static_cast<long>(min);
+    if (res > std::numeric_limits<int>::max())
+        throw RangeOverFlowException();
+    return static_cast<int>(res);
 }
 
 char const* Span::NotFoundSpanException::what() const throw()
@@ -53,5 +58,10 @@ char const* Span::NotFoundSpanException::what() const throw()
 
 char const* Span::FullSpanException::what() const throw()
 {
-    return "span is full";
+    return "not enough space";
+}
+
+char const* Span::RangeOverFlowException::what() const throw()
+{
+    return "span range overflow";
 }
