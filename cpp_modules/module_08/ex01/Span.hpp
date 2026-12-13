@@ -3,6 +3,8 @@
 
 # include <vector>
 # include <exception>
+# include <limits>
+# include <iostream>
 
 class   Span
 {

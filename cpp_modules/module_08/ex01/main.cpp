@@ -1,5 +1,6 @@
 #include "Span.hpp"
-#include <iostream>
+#include <cstdlib>
+#include <ctime>
 
 void    tryAddNumber(Span& obj, int n)
 {
@@ -41,6 +42,19 @@ bool tryLongestSpan(Span& obj, int& resault)
 
 int main()
 {
+    std::srand(time(NULL));
+    std::cout << "Subject main: " << std::endl;
+    Span sp = Span(5);
+    sp.addNumber(6);
+    sp.addNumber(3);
+    sp.addNumber(17);
+    sp.addNumber(9);
+    sp.addNumber(11);
+    std::cout << sp.shortestSpan() << std::endl;
+    std::cout << sp.longestSpan() << std::endl;
+    std::cout << std::endl;
+
+    std::cout <<  "My own tests: " << std::endl;
     Span a;
     int resault = 0;
     if (tryLongestSpan(a, resault))
@@ -48,17 +62,23 @@ int main()
     if (tryShortestSpan(a, resault))
         std::cout << "shortest span is " << resault << std::endl;
     tryAddNumber(a, 2);
+    std::cout << std::endl;
 
     Span b(3);
     tryAddNumber(b, 13);
     tryAddNumber(b, 3);
     tryAddNumber(b, 1990);
     tryAddNumber(b, 0231);
-    
     if (tryLongestSpan(b, resault))
         std::cout << "longest span is " << resault << std::endl;
     if (tryShortestSpan(b, resault))
         std::cout << "shortest span is " << resault << std::endl;
+    std::cout << std::endl;
 
+    Span c(2);
+    tryAddNumber(c, std::numeric_limits<int>::max());
+    tryAddNumber(c, std::numeric_limits<int>::min());
+    if (tryShortestSpan(c, resault))
+        std::cout << "shortestSpan is " << resault << std::endl;
     return 0;
 }
