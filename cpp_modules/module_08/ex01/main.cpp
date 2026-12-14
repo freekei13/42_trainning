@@ -1,6 +1,8 @@
 #include "Span.hpp"
 #include <cstdlib>
 #include <ctime>
+#include <deque>
+#include <list>
 
 void    tryAddNumber(Span& obj, int n)
 {
@@ -107,11 +109,19 @@ int main()
     for (size_t i = 0; i < vecSize; i++)
         intVec.push_back(std::rand());
     tryAddNumbers(e, intVec.begin(), intVec.end());
-    tryAddNumbers(e, intVec.begin(), intVec.begin() + 101);
     if (tryShortestSpan(e, resault))
         std::cout << "shortestSpan is " << resault << std::endl;
     if (tryLongestSpan(e, resault))
         std::cout << "longestSpan is " << resault << std::endl;
     
+    std::deque<int> intDeq;
+    unsigned int deqSize = 20;
+    for (size_t i = 0; i < deqSize; i++)
+        intDeq.push_back(std::rand());
+    std::list<int> intList;
+    unsigned int listSize = 20;
+    for (size_t i = 0; i < listSize; i++)
+        intList.push_back(std::rand());
+    tryAddNumbers(e, intDeq.begin(), intDeq.end());
     return 0;
 }
