@@ -58,6 +58,15 @@ int Span::longestSpan() const
     return static_cast<int>(res);
 }
 
+void    Span::printSpans(std::string const& name)
+{
+    std::vector<int>::iterator iter = _spans.begin();
+    std::cout << name << ":";
+    while (iter != _spans.end())
+        std::cout << ' ' << *iter++;
+    std::cout << std::endl;
+}
+
 char const* Span::NotFoundSpanException::what() const throw()
 {
     return "span not found";

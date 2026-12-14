@@ -5,6 +5,7 @@
 # include <exception>
 # include <limits>
 # include <iostream>
+# include <string>
 
 class   Span
 {
@@ -23,6 +24,7 @@ class   Span
         void    addNumbers(InputIterator first, InputIterator last);
         int shortestSpan() const;
         int longestSpan() const;
+        void printSpans(std::string const& name);
 
     class   FullSpanException: public std::exception
     {
