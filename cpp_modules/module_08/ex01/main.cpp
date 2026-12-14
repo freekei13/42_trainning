@@ -12,6 +12,17 @@ void    tryAddNumber(Span& obj, int n)
     
 }
 
+template <typename InputIterator>
+void    tryAddNumbers(Span& obj, InputIterator first, InputIterator last)
+{
+    try {obj.addNumbers(first, last);}
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
+    
+}
+
 bool tryShortestSpan(Span& obj, int& resault)
 {
     try 
@@ -80,5 +91,27 @@ int main()
     tryAddNumber(c, std::numeric_limits<int>::min());
     if (tryShortestSpan(c, resault))
         std::cout << "shortestSpan is " << resault << std::endl;
+
+    unsigned int dSize = 500;
+    Span d(dSize);
+    for (size_t i = 0; i < dSize; i++)
+        tryAddNumber(d, std::rand());
+    if (tryShortestSpan(d, resault))
+        std::cout << "shortestSpan is " << resault << std::endl;
+    if (tryLongestSpan(d, resault))
+        std::cout << "longestSpan is " << resault << std::endl;
+    
+    Span e(600);
+    unsigned int vecSize = 500;
+    std::vector<int> intVec;
+    for (size_t i = 0; i < vecSize; i++)
+        intVec.push_back(std::rand());
+    tryAddNumbers(e, intVec.begin(), intVec.end());
+    tryAddNumbers(e, intVec.begin(), intVec.begin() + 101);
+    if (tryShortestSpan(e, resault))
+        std::cout << "shortestSpan is " << resault << std::endl;
+    if (tryLongestSpan(e, resault))
+        std::cout << "longestSpan is " << resault << std::endl;
+    
     return 0;
 }

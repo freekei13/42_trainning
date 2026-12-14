@@ -19,8 +19,10 @@ class   Span
 
         Span(unsigned int size);
         void    addNumber(int n);
-        int shortestSpan();
-        int longestSpan();
+        template <typename InputIterator>
+        void    addNumbers(InputIterator first, InputIterator last);
+        int shortestSpan() const;
+        int longestSpan() const;
 
     class   FullSpanException: public std::exception
     {
@@ -39,6 +41,16 @@ class   Span
         public:
             virtual char const* what() const throw();
     };
+};
+
+template <typename InputIterator>
+void    Span::addNumbers(InputIterator first, InputIterator last)
+{
+    unsigned int toAddSize = static_cast<unsigned int>(std::distance(first, last));
+    unsigned int spaceLeft = _size - static_cast<unsigned int>(_spans.size());
+    if (spaceLeft < toAddSize)
+        throw   FullSpanException();
+    _spans.insert(_spans.end(), first, last);
 };
 
 #endif

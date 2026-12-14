@@ -26,7 +26,7 @@ void    Span::addNumber(int n)
     _spans.push_back(n);
 }
 
-int Span::shortestSpan()
+int Span::shortestSpan() const
 {
     if (_spans.size() < 2)
         throw NotFoundSpanException();
@@ -46,7 +46,7 @@ int Span::shortestSpan()
     return static_cast<int>(shortest);
 }
 
-int Span::longestSpan()
+int Span::longestSpan() const
 {
     if (_spans.size() < 2)
         throw NotFoundSpanException();
