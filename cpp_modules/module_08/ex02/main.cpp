@@ -25,9 +25,44 @@ int main()
         std::cout << *it << std::endl;
         ++it;
     }
+    std::cout << "std::stack<int> s(mstack) copy test: " << std::endl;
     std::stack<int> s(mstack);
+    std::cout << "size: " << s.size() << std::endl;
+    std::cout << "s: ";
+    while (!s.empty())
+    {
+        std::cout << ' ' <<  s.top();
+        s.pop();
+    }
+    std::cout << std::endl;
+    std::cout << "mstack: ";
+    it = mstack.begin();
+    while (it != ite)
+    {
+        std::cout << ' ' << *it;
+        ++it;
+    }
+    std::cout << std::endl;
     
-    std::cout << "Another test: " << std::endl;
+    std::cout << "b = mstack test: ";
+    MutantStack<int> b = mstack;
+    for (int i = 0; i < 5; i++)
+        b.push(i + 1);
+    MutantStack<int>::iterator itB = b.begin();
+    MutantStack<int>::iterator iteB = b.end();
+    while (itB != iteB)
+        std::cout << ' ' << *itB++;
+    std::cout << std::endl;
+    std::cout << "mstack: ";
+    it = mstack.begin();
+    while (it != ite)
+    {
+        std::cout << ' ' << *it;
+        ++it;
+    }
+    std::cout << std::endl;
+
+    std::cout << "std::list<int> test: " << std::endl;
     std::list<int> lstack;
     lstack.push_back(5);
     lstack.push_back(17);
