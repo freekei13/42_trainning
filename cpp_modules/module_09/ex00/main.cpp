@@ -4,14 +4,13 @@
 
 void    testZone()
 {
-    std::string date("2013-10-31");
-    long m = strtol(date.substr(5,7).c_str(), NULL, 10);
-    long d = strtol(date.substr(8,10).c_str(), NULL, 10);
-    long y = strtol(date.c_str(), NULL, 10);
+    std::map<std::string, float> data;
+    data["1990-03-13"] = 13;
+    data["1992-03-16"] = 16;
+    data["2018-04-29"] = 29;
 
-    std::cout << "y: " << y << std::endl;
-    std::cout << "d: " << d << std::endl;
-    std::cout << "m: " << m << std::endl;
+    std::cout << "lower_bound: " << data.lower_bound("1991-03-11")->first << std::endl;
+    std::cout << "upper_bound: " << data.upper_bound("1991-03-11")->first << std::endl;
 
 }
 

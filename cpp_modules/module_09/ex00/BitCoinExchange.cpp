@@ -95,7 +95,26 @@ void   BitCoinExchange::exchange(std::string const& filePath, std::string const&
     {
         while (std::getline(in, line))
         {
-            
+            size_t pos = line.find(sep);
+            if (pos != std::string::npos)
+            {
+                std::string date(line.substr(0, pos));
+                float val(strtof(line.substr(pos + sepSize, line.size()).c_str(), NULL));
+                if (!isDate(date))
+                    std::cerr << "Error: " << date << ": Bad input" << std::endl;
+                else if (val < 0)
+                    std::cerr << "Error: value is not a positive number" << std::endl;
+                else if (val > 1000)
+                    std::cerr << "Error: value is too large" << std::endl;
+                else
+                {
+                    
+                }
+            }
+            else
+            {
+
+            }
         }
     }
     else
