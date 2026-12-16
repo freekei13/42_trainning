@@ -10,16 +10,16 @@
 class   BitCoinExchange
 {
     private:
-        std::map<std::string, double> _data;
+        std::map<std::string, float> _data;
         static bool isDate(std::string const& date);
     public:
         BitCoinExchange();
         BitCoinExchange(BitCoinExchange const& obj);
         ~BitCoinExchange();
         BitCoinExchange&    operator=(BitCoinExchange const& rhs);
-        float   exchange(std::string const& filePath);
+        void    exchange(std::string const& filePath, std::string const& sep);
         
-        static std::map<std::string, double>  _dataInit(std::string const& filePath);
+        static bool  dataInit(std::string const& filePath, std::map<std::string, float>& data, std::string const& sep);
 };
 
 #endif

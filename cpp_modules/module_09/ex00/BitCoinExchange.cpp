@@ -63,28 +63,41 @@ bool    BitCoinExchange::isDate(std::string const& date)
     return true;
 }
 
-std::map<std::string, double>  BitCoinExchange::_dataInit(std::string const& filePath)
+bool    BitCoinExchange::dataInit(std::string const& filePath, std::map<std::string, float>& data, std::string const& sep)
 {
-    std::map<std::string, double> data;
     std::ifstream in(filePath.c_str());
     std::string line;
+    size_t sepSize = sep.size();
     if (in.is_open())
     {
         while (std::getline(in, line))
         {
-            size_t comma = line.find(',');
-            std::string date(line.substr(0, comma));
-            float rate(strtod(line.substr(comma + 1, line.size()).c_str(), NULL));
-            data[date] = rate;
+            size_t pos = line.find(sep);
+            if (pos != std::string::npos)
+            {
+                std::string date(line.substr(0, pos));
+                float rate(strtof(line.substr(pos + sepSize, line.size()).c_str(), NULL));
+                if (isDate(date) && rate >= 0 && rate < 1000)
+                    data[date] = rate;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+void   BitCoinExchange::exchange(std::string const& filePath, std::string const& sep)
+{
+    std::ifstream in(filePath.c_str());
+    std::string line;
+    size_t sepSize = sep.size();
+    if (in.is_open())
+    {
+        while (std::getline(in, line))
+        {
+            
         }
     }
     else
-        std::cerr << "Error: Failed to init data" << std::endl;
-    return data;
-}
-
-float   BitCoinExchange::exchange(std::string const& filePath)
-{
-    (void)filePath;
-    return 0.0f;
+        std::cerr << "Error: Failed to open file" << std::endl;
 }
